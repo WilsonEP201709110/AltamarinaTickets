@@ -1,0 +1,6 @@
+@Altamarina_HostAddress = http://localhost:5017
+
+GET {{Altamarina_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

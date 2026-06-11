@@ -1,0 +1,421 @@
+{
+  "info": {
+    "_postman_id": "40997c67-8fa3-4f73-a6bc-c6bcfe6d7077",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55821734",
+    "_collection_link": "https://go.postman.co/collection/55821734-40997c67-8fa3-4f73-a6bc-c6bcfe6d7077?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Obtener ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Crear ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Instalacion de python\",\n  \"descripcion\": \"El usuario necesita instalar interprete de python\",\n  \"tipo\": \"solicitud\",\n  \"aplicacion\": \"IT Soluciones\",\n  \"prioridad\": 3,\n  \"creadoPor\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5017/api/tickets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener tickets por estado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets?estado=abierto",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "abierto"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener tickets por aplicacion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets?aplicacion=IT Soluciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "aplicacion",
+              "value": "IT Soluciones"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener tickets por prioridad",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets?prioridad=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "prioridad",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener tickets por paginacion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets?page=1&pageSize=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener tickets por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar ticket",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": \"resuelto\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/{id}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "{id}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar estado de ticket",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": \"resuelto\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/2/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "2",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Agregar comentario a Ticket",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"creadoPor\": 2,\r\n  \"comentario\": \"Llevar herramientas especiales\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/2/comments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "2",
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener comentarios por Ticket",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/tickets/2/comenta",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "tickets",
+            "2",
+            "comenta"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reporte mttr",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/reportes/mttr",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "reportes",
+            "mttr"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reporte Top 3 aplicaciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/reportes/top3-aplicaciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "reportes",
+            "top3-aplicaciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reporte de metricas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5017/api/reportes/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5017",
+          "path": [
+            "api",
+            "reportes",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Altamarina/Altamarina.csproj" />
+  <Project Path="AtamarinaTest/AtamarinaTest.csproj" />
+</Solution>
